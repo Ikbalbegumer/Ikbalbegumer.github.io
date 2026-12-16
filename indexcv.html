@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İkbal Begüm Er | Bilgisayar Mühendisliği Öğrencisi</title>
+<meta name="description" content="İkbal Begüm Er: Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisi. Yapay zekâ, siber güvenlik, gömülü sistemler ve endüstriyel otomasyon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f2b; --bg2:#151847; --ink:#f1eeff; --mute:#a9a6d6;
+  --a:#8b6cff; --b:#ff7aa2; --c:#5fe3ff;
+  --glass:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f4f1ff; --bg2:#e7e1ff; --ink:#1b1740; --mute:#5b5792;
+  --a:#6a49f0; --b:#e0456f; --c:#0a8fb3;
+  --glass:rgba(255,255,255,.6); --line:rgba(27,23,64,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:6px}
+/* arka plan: hareketli aurora + imleç ışığı */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,var(--bg2),var(--bg))}
+.aurora i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--a);top:-12%;left:-10%}
+.aurora i:nth-child(2){background:var(--b);bottom:-18%;right:-8%;animation-delay:-8s}
+.aurora i:nth-child(3){background:var(--c);top:38%;left:42%;width:30vmax;height:30vmax;opacity:.22;animation-delay:-14s}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.2) rotate(40deg)}}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;left:0;top:0;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+/* üst menü */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:8px 10px;
+  border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:94vw}
+header a{text-decoration:none;font-size:.9rem;padding:6px 13px;border-radius:999px;color:var(--mute);transition:.25s}
+header a:hover{color:var(--ink);background:var(--glass)}
+#theme{border:1px solid var(--line);background:transparent;color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+@media(max-width:720px){header a.opt{display:none}}
+section{max-width:1080px;margin:0 auto;padding:96px 24px}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;margin-bottom:12px;letter-spacing:-.02em}
+.lead{color:var(--mute);max-width:60ch;margin-bottom:40px}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding-top:120px}
+.hello{display:inline-flex;gap:10px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:.9rem;color:var(--mute);margin-bottom:22px}
+.hello b{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 #4ade80;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(2.8rem,8vw,6rem);line-height:.98;letter-spacing:-.035em;
+  background:linear-gradient(100deg,var(--ink) 20%,var(--a) 55%,var(--b) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.type{font-family:var(--head);font-size:clamp(1.15rem,2.4vw,1.6rem);margin:20px 0 14px;min-height:2.2em;color:var(--c)}
+.type::after{content:"";display:inline-block;width:3px;height:1.1em;background:var(--b);margin-left:4px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.sub{color:var(--mute);max-width:52ch;margin-bottom:30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:14px;transition:transform .25s,box-shadow .25s}
+.btn.main{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;box-shadow:0 10px 30px -10px var(--a)}
+.btn.ghost{border:1px solid var(--line);background:var(--glass)}
+.btn:hover{transform:translateY(-3px)}
+/* kuantum yörünge: 3 halka, 3B döner */
+.orbit{position:relative;width:min(380px,80vw);aspect-ratio:1;margin:auto;perspective:900px;transform-style:preserve-3d}
+.core{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:2.3rem;color:#fff;
+  background:radial-gradient(circle at 30% 25%,var(--b),var(--a) 60%,#2a1c7a);box-shadow:0 0 60px var(--a),inset 0 -10px 30px rgba(0,0,0,.3);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--line);transform-style:preserve-3d;animation:spin 14s linear infinite}
+.ring:nth-of-type(2){transform:rotateX(70deg);animation-duration:10s}
+.ring:nth-of-type(3){transform:rotateY(70deg);animation-duration:17s;animation-direction:reverse}
+.ring:nth-of-type(4){inset:-9%;transform:rotateX(55deg) rotateY(35deg);animation-duration:24s}
+.ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
+.ring:nth-of-type(3)::after{background:var(--b);box-shadow:0 0 18px var(--b)}
+.ring:nth-of-type(4)::after{background:var(--a);box-shadow:0 0 18px var(--a)}
+@keyframes spin{to{rotate:z 360deg}}
+.tag{position:absolute;font-size:.78rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);white-space:nowrap;animation:float 7s ease-in-out infinite}
+.tag.t1{top:4%;right:-2%}.tag.t2{bottom:12%;left:-6%;animation-delay:-2s}.tag.t3{bottom:-2%;right:10%;animation-delay:-4s}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:left}.orbit{margin-top:20px}}
+/* cam kartlar */
+.card{position:relative;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:26px;transform-style:preserve-3d;transition:transform .15s,border-color .3s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--a) 26%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}.card:hover{border-color:color-mix(in srgb,var(--a) 60%,var(--line))}
+.card h3{font-family:var(--head);font-size:1.3rem;margin-bottom:6px;line-height:1.2}
+.card p{color:var(--mute);font-size:.97rem}
+.meta{font-size:.85rem;color:var(--c);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.chip{display:inline-block;font-size:.8rem;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--a) 18%,transparent);margin:12px 6px 0 0}
+.status{float:right;font-size:.75rem;padding:3px 10px;border-radius:999px;border:1px dashed var(--b);color:var(--b)}
+/* hakkımda */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.stat{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border:0}.stat b{font-family:var(--head);font-size:1.5rem;min-width:84px}
+.stat span{color:var(--mute);font-size:.95rem}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+/* zaman çizelgesi */
+.timeline{position:relative;margin-left:12px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--a),var(--b),var(--c))}
+.timeline .card{margin-bottom:20px}
+.timeline .card::after{content:"";position:absolute;left:-41px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--b);box-shadow:0 0 14px var(--b)}
+.timeline ul{margin:10px 0 0 18px;color:var(--mute);font-size:.95rem}
+.timeline li{margin-bottom:4px}
+/* iletişim */
+.contact{text-align:center}
+.contact .lead{margin-inline:auto}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:30px 20px 50px}
+/* kaydırınca beliren içerik */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+.tilt.rv.on{transition:transform .15s,border-color .3s,opacity .8s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<header>
+  <a href="#hakkimda" class="opt">Hakkımda</a>
+  <a href="#yolculuk">Yolculuk</a>
+  <a href="#projeler">Projeler</a>
+  <a href="#beceriler" class="opt">Beceriler</a>
+  <a href="#iletisim">İletişim</a>
+  <button id="theme" aria-label="Açık/koyu temayı değiştir">☾</button>
+</header>
+
+<main>
+<section class="hero" id="ust">
+  <div>
+    <span class="hello"><b></b> Staj ve araştırma fırsatlarına açığım</span>
+    <h1>İkbal Begüm Er</h1>
+    <div class="type" id="type" aria-live="off"></div>
+    <p class="sub">Balıkesir Üniversitesi’nde Bilgisayar Mühendisliği okuyorum. Endüstriyel otomasyondan gerçek zamanlı veri servislerine, kuantum sinir ağlarından siber güvenliğe kadar fikirleri çalışan yazılıma çeviriyorum.</p>
+    <div class="btns">
+      <a class="btn main" href="#projeler">Projelerime bak</a>
+      <a class="btn ghost" href="mailto:erbegum66@gmail.com">E-posta gönder</a>
+    </div>
+  </div>
+  <div class="orbit" aria-hidden="true">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <div class="core">İB</div>
+    <span class="tag t1">C++ · Python · Go</span>
+    <span class="tag t2">ESP32 · Arduino</span>
+    <span class="tag t3">PyTorch · PennyLane</span>
+  </div>
+</section>
+
+<section id="hakkimda">
+  <h2 class="rv">Hakkımda</h2>
+  <p class="lead rv">Üçüncü sınıf bilgisayar mühendisliği öğrencisiyim. Yazılımı gerçek bir ihtiyaca dokunduğunda en çok seviyorum.</p>
+  <div class="about">
+    <div class="card rv">
+      <p>C++ ve Python ile endüstriyel süreç otomasyonu geliştirdiğim stajım ve Go ile yazdığım WebSocket tabanlı canlı veri servisi projem, yazılım geliştirmede sağlam bir temel kurmamı sağladı.</p><br>
+      <p>Siber Vatan ve BTK Akademi eğitimleriyle ağ ve siber güvenlik (SecOps) alanında ilerliyor, yapay zekâ araçları ve araştırma metodolojileri üzerine çalışıyorum. Hedefim, bu birikimi gerçek ürün ortamında, AI Engineering ve SecOps ekiplerinde kullanmak.</p>
+    </div>
+    <div class="card rv">
+      <div class="stat"><b>3. sınıf</b><span>Bilgisayar Mühendisliği, mezuniyet 2028</span></div>
+      <div class="stat"><b>B2</b><span>İngilizce seviyesi</span></div>
+      <div class="stat"><b>MİSYA</b><span>Havacılık ve Uzay Teknolojileri Topluluğu, yönetim kurulu üyesi</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="yolculuk">
+  <h2 class="rv">Yolculuk</h2>
+  <p class="lead rv">Eğitim, staj ve öğrenmeye devam ettiğim programlar.</p>
+  <div class="timeline">
+    <div class="card rv"><div class="meta">Temmuz 2026 – Ağustos 2026</div><h3>Yazılım Geliştirme Stajyeri, Integva Teknoloji A.Ş.</h3>
+      <ul><li>CAD tasarımı ile endüstriyel robot simülasyonunu bağlayan ZW3D–RoboDK eklentisini C++ ve Python ile geliştirdim.</li>
+      <li>Manuel dosya dönüşümü ve aktarım adımlarını ortadan kaldıran tek tıkla çalışan bir akış kurdum.</li></ul></div>
+    <div class="card rv"><div class="meta">2024 – 2028 (beklenen) · Balıkesir</div><h3>Bilgisayar Mühendisliği, Balıkesir Üniversitesi</h3>
+      <p>Lisans eğitimim sürüyor.</p></div>
+    <div class="card rv"><div class="meta">Devam ediyor</div><h3>Siber Vatan Eğitimi</h3>
+      <p>Ağ ve siber güvenlik alanında ileri düzey eğitim programı.</p></div>
+    <div class="card rv"><div class="meta">2019 – 2023 · Balıkesir</div><h3>İstiklal Makzume Anadolu Lisesi</h3></div>
+  </div>
+</section>
+
+<section id="projeler">
+  <h2 class="rv">Projeler</h2>
+  <p class="lead rv">Kartların üzerine gel, imlecin ışığı ve eğimi kartı takip eder.</p>
+  <div class="grid">
+    <article class="card tilt rv"><div class="meta">C++ · Python</div><h3>ZW3D – RoboDK Entegrasyon Eklentisi</h3>
+      <p>ZW3D 2025 ile RoboDK arasında çalışan masaüstü eklentisi. ZW3D API ile seçilen 3B parça ve kenar eğrilerini robotik kaynak yörüngesi olarak RoboDK’ya aktarır. Özel işlem paneli, tek tıkla makro butonu ve arka planda sessiz başlatma içerir.</p>
+      <span class="chip">C++</span><span class="chip">Python</span><span class="chip">ZW3D API</span><span class="chip">RoboDK</span></article>
+    <article class="card tilt rv"><div class="meta">Go · WebSocket</div><h3>CampusHub, Canlı Veri Servisi</h3>
+      <p>6 ekibin modüler geliştirdiği kampüs platformunda istemcilere gerçek zamanlı veri akışı sağlayan modül. WebSocket bağlantı yönetimi ve düşük gecikmeli veri iletimi, diğer ekiplerin modülleriyle entegre çalışır.</p>
+      <span class="chip">Go</span><span class="chip">WebSocket</span><span class="chip">Git</span><br><br>
+      <a href="https://github.com/Ikbalbegumer/campushub-live-data-service" target="_blank" rel="noopener">GitHub’da incele</a></article>
+    <article class="card tilt rv"><span class="status">Değerlendirmede</span><div class="meta">TÜBİTAK 2209-A</div><h3>Hibrit Kuantum Sinir Ağı ile Tıbbi Görüntü Analizi</h3>
+      <p>PneumoniaMNIST veri setinde klasik CNN ile hibrit kuantum sinir ağlarının parametre verimliliğini karşılaştıran araştırma projesi. Literatür analizini, mimariyi ve 6 aylık iş paketlerini hazırlayıp başvuruyu tamamladım.</p>
+      <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">PennyLane</span><span class="chip">PCA</span></article>
+  </div>
+</section>
+
+<section id="beceriler">
+  <h2 class="rv">Beceriler</h2>
+  <p class="lead rv">Yazılımdan devre kartına uzanan bir araç seti.</p>
+  <div class="grid">
+    <div class="card tilt rv"><h3>Programlama</h3><span class="chip">Python</span><span class="chip">C#</span><span class="chip">C / C++</span><span class="chip">JavaScript</span><span class="chip">Go</span><span class="chip">HTML / CSS</span><span class="chip">SQL (T-SQL)</span></div>
+    <div class="card tilt rv"><h3>Siber güvenlik ve ağ</h3><span class="chip">TCP/IP ve OSI</span><span class="chip">Subnetting</span><span class="chip">HTTP / DNS</span><span class="chip">WebSocket</span><span class="chip">Linux</span><span class="chip">Nmap</span><span class="chip">SSH</span><span class="chip">OSINT (Shodan)</span><span class="chip">Kriptografi</span><span class="chip">LLM güvenliği</span><span class="chip">Cisco Packet Tracer</span></div>
+    <div class="card tilt rv"><h3>Araçlar ve altyapı</h3><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">VS Code</span><span class="chip">Visual Studio</span><span class="chip">SQL Server</span><span class="chip">SQLite</span></div>
+    <div class="card tilt rv"><h3>Gömülü sistemler</h3><span class="chip">Arduino IDE</span><span class="chip">ESP32</span><span class="chip">Mikrodenetleyiciler</span><span class="chip">Sensör sistemleri</span><span class="chip">Devre tasarımı</span></div>
+  </div>
+  <h2 class="rv" style="margin-top:70px;font-size:1.8rem">Sertifikalar</h2>
+  <div class="grid" style="margin-top:16px">
+    <div class="card rv"><p>Anthropic Claude Sertifikası, BTK Akademi</p></div>
+    <div class="card rv"><p>Siber Güvenliğe Geçiş Sertifikası, BTK Akademi</p></div>
+    <div class="card rv"><p>Yapay Zekâ ve Etik Kullanımı, Akbank Gençlik Akademisi (2025–2026)</p></div>
+    <div class="card rv"><p>Gömülü Sistemler Sertifikası, Balıkesir Tech10 (2024–2025)</p></div>
+    <div class="card rv"><p>KOSGEB Girişimcilik Sertifikası (2025)</p></div>
+  </div>
+</section>
+
+<section id="iletisim" class="contact">
+  <h2 class="rv">Birlikte çalışalım</h2>
+  <p class="lead rv">Staj, araştırma ya da yazılım projesi için yazabilirsin.</p>
+  <div class="links rv">
+    <a class="btn main" href="mailto:erbegum66@gmail.com">erbegum66@gmail.com</a>
+    <a class="btn ghost" href="https://github.com/Ikbalbegumer" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+<footer>© <span id="yr"></span> İkbal Begüm Er · Balıkesir</footer>
+
+<script>
+// tema
+const root=document.documentElement,tb=document.getElementById('theme');
+try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+const sync=()=>tb.textContent=root.dataset.theme==='light'?'☀':'☾';sync();
+tb.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}sync()};
+// yazı yazma efekti
+const roles=['Bilgisayar Mühendisliği öğrencisi','Yapay zekâ mühendisliği stajyer adayı','SecOps ve ağ güvenliği meraklısı','Gömülü sistemler geliştiricisi'];
+const el=document.getElementById('type');let r=0,c=0,del=false;
+(function tick(){const w=roles[r];el.textContent=w.slice(0,c);
+  if(!del&&c===w.length){del=true;return setTimeout(tick,1600)}
+  if(del&&c===0){del=false;r=(r+1)%roles.length}
+  c+=del?-1:1;setTimeout(tick,del?28:60)})();
+// imleç ışığı
+const g=document.getElementById('glow');
+addEventListener('pointermove',e=>{g.style.opacity=1;g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+// 3B eğilme + kart içi ışık
+const fine=matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.card').forEach(k=>{
+  k.addEventListener('pointermove',e=>{const b=k.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+    k.style.setProperty('--mx',x+'px');k.style.setProperty('--my',y+'px');
+    if(fine&&k.classList.contains('tilt'))k.style.transform=`perspective(800px) rotateY(${(x/b.width-.5)*10}deg) rotateX(${(.5-y/b.height)*10}deg) translateY(-4px)`});
+  k.addEventListener('pointerleave',()=>k.style.transform='')});
+// kaydırınca belirme
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
