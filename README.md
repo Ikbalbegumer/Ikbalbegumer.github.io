@@ -4,3 +4,5 @@ Bilgisayar Mühendisliği öğrencisi portfolyo sitesi. Tek dosya (`index.html`)
 
 ## Yayınlama
 GitHub: Settings → Pages → Branch: `main` / root. Site `kullaniciadi.github.io/repo-adi` adresinde açılır.
+
+Link: https://ikbalbegumer.github.io/
